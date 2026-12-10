@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# generated deterministically by `make data`
+data/mlx/
+data/examples/
+# large binaries
+adapters/
+exports/fused/
+*.safetensors
+*.gguf
+.env
+.env.*
+results/_*/
+results/**/partial.jsonl

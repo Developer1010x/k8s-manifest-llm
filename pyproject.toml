@@ -1,0 +1,38 @@
+[project]
+name = "k8s-manifest-llm"
+version = "0.1.0"
+description = "LoRA fine-tune of a small open LLM that turns natural-language requests into valid Kubernetes manifests, with a mechanical before/after evaluation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "developer1010x" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyyaml>=6.0",
+    # MLX only runs on Apple Silicon; on Linux (CI) the pure-Python parts still install and test.
+    "mlx-lm>=0.28; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["k8sllm"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "mlx: needs Apple Silicon + MLX + a downloaded model (excluded in CI)",
+    "kubeconform: needs the kubeconform binary on PATH",
+]

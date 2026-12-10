@@ -1,0 +1,766 @@
+{
+  "overall": {
+    "parse": {
+      "n": 192,
+      "of": 192,
+      "rate": 1.0
+    },
+    "kubeconform": {
+      "n": 159,
+      "of": 192,
+      "rate": 0.8281
+    },
+    "spec": {
+      "n": 117,
+      "of": 192,
+      "rate": 0.6094
+    },
+    "bp": {
+      "n": 49,
+      "of": 56,
+      "rate": 0.875
+    },
+    "all": {
+      "n": 109,
+      "of": 192,
+      "rate": 0.5677
+    },
+    "identical_to_reference": {
+      "n": 104,
+      "of": 192,
+      "rate": 0.5417
+    }
+  },
+  "subsets": {
+    "ood": {
+      "parse": {
+        "n": 24,
+        "of": 24,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 20,
+        "of": 24,
+        "rate": 0.8333
+      },
+      "spec": {
+        "n": 18,
+        "of": 24,
+        "rate": 0.75
+      },
+      "bp": {
+        "n": 3,
+        "of": 3,
+        "rate": 1.0
+      },
+      "all": {
+        "n": 18,
+        "of": 24,
+        "rate": 0.75
+      },
+      "identical_to_reference": {
+        "n": 16,
+        "of": 24,
+        "rate": 0.6667
+      }
+    },
+    "synthetic": {
+      "parse": {
+        "n": 168,
+        "of": 168,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 139,
+        "of": 168,
+        "rate": 0.8274
+      },
+      "spec": {
+        "n": 99,
+        "of": 168,
+        "rate": 0.5893
+      },
+      "bp": {
+        "n": 46,
+        "of": 53,
+        "rate": 0.8679
+      },
+      "all": {
+        "n": 91,
+        "of": 168,
+        "rate": 0.5417
+      },
+      "identical_to_reference": {
+        "n": 88,
+        "of": 168,
+        "rate": 0.5238
+      }
+    }
+  },
+  "tasks": {
+    "ConfigMap": {
+      "parse": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      },
+      "spec": {
+        "n": 7,
+        "of": 13,
+        "rate": 0.5385
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 7,
+        "of": 13,
+        "rate": 0.5385
+      },
+      "identical_to_reference": {
+        "n": 7,
+        "of": 13,
+        "rate": 0.5385
+      }
+    },
+    "ConfigMap+Deployment": {
+      "parse": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 11,
+        "of": 13,
+        "rate": 0.8462
+      },
+      "spec": {
+        "n": 6,
+        "of": 13,
+        "rate": 0.4615
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 6,
+        "of": 13,
+        "rate": 0.4615
+      },
+      "identical_to_reference": {
+        "n": 6,
+        "of": 13,
+        "rate": 0.4615
+      }
+    },
+    "CronJob": {
+      "parse": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 8,
+        "of": 14,
+        "rate": 0.5714
+      },
+      "spec": {
+        "n": 12,
+        "of": 14,
+        "rate": 0.8571
+      },
+      "bp": {
+        "n": 5,
+        "of": 5,
+        "rate": 1.0
+      },
+      "all": {
+        "n": 8,
+        "of": 14,
+        "rate": 0.5714
+      },
+      "identical_to_reference": {
+        "n": 8,
+        "of": 14,
+        "rate": 0.5714
+      }
+    },
+    "Deployment": {
+      "parse": {
+        "n": 17,
+        "of": 17,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 15,
+        "of": 17,
+        "rate": 0.8824
+      },
+      "spec": {
+        "n": 13,
+        "of": 17,
+        "rate": 0.7647
+      },
+      "bp": {
+        "n": 13,
+        "of": 14,
+        "rate": 0.9286
+      },
+      "all": {
+        "n": 13,
+        "of": 17,
+        "rate": 0.7647
+      },
+      "identical_to_reference": {
+        "n": 13,
+        "of": 17,
+        "rate": 0.7647
+      }
+    },
+    "Deployment+HPA": {
+      "parse": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 12,
+        "of": 13,
+        "rate": 0.9231
+      },
+      "spec": {
+        "n": 6,
+        "of": 13,
+        "rate": 0.4615
+      },
+      "bp": {
+        "n": 8,
+        "of": 9,
+        "rate": 0.8889
+      },
+      "all": {
+        "n": 5,
+        "of": 13,
+        "rate": 0.3846
+      },
+      "identical_to_reference": {
+        "n": 5,
+        "of": 13,
+        "rate": 0.3846
+      }
+    },
+    "Deployment+Service": {
+      "parse": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "spec": {
+        "n": 11,
+        "of": 13,
+        "rate": 0.8462
+      },
+      "bp": {
+        "n": 7,
+        "of": 9,
+        "rate": 0.7778
+      },
+      "all": {
+        "n": 9,
+        "of": 13,
+        "rate": 0.6923
+      },
+      "identical_to_reference": {
+        "n": 9,
+        "of": 13,
+        "rate": 0.6923
+      }
+    },
+    "Deployment+Service+Ingress": {
+      "parse": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "spec": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      },
+      "bp": {
+        "n": 12,
+        "of": 12,
+        "rate": 1.0
+      },
+      "all": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      },
+      "identical_to_reference": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      }
+    },
+    "HorizontalPodAutoscaler": {
+      "parse": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "spec": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      },
+      "identical_to_reference": {
+        "n": 7,
+        "of": 13,
+        "rate": 0.5385
+      }
+    },
+    "Ingress": {
+      "parse": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "spec": {
+        "n": 11,
+        "of": 14,
+        "rate": 0.7857
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 11,
+        "of": 14,
+        "rate": 0.7857
+      },
+      "identical_to_reference": {
+        "n": 11,
+        "of": 14,
+        "rate": 0.7857
+      }
+    },
+    "NetworkPolicy": {
+      "parse": {
+        "n": 13,
+        "of": 13,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 12,
+        "of": 13,
+        "rate": 0.9231
+      },
+      "spec": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      },
+      "identical_to_reference": {
+        "n": 8,
+        "of": 13,
+        "rate": 0.6154
+      }
+    },
+    "PersistentVolumeClaim": {
+      "parse": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 2,
+        "of": 14,
+        "rate": 0.1429
+      },
+      "spec": {
+        "n": 1,
+        "of": 14,
+        "rate": 0.0714
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 1,
+        "of": 14,
+        "rate": 0.0714
+      },
+      "identical_to_reference": {
+        "n": 1,
+        "of": 14,
+        "rate": 0.0714
+      }
+    },
+    "Secret": {
+      "parse": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 11,
+        "of": 14,
+        "rate": 0.7857
+      },
+      "spec": {
+        "n": 11,
+        "of": 14,
+        "rate": 0.7857
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 11,
+        "of": 14,
+        "rate": 0.7857
+      },
+      "identical_to_reference": {
+        "n": 11,
+        "of": 14,
+        "rate": 0.7857
+      }
+    },
+    "Service": {
+      "parse": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "spec": {
+        "n": 10,
+        "of": 14,
+        "rate": 0.7143
+      },
+      "bp": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "all": {
+        "n": 10,
+        "of": 14,
+        "rate": 0.7143
+      },
+      "identical_to_reference": {
+        "n": 10,
+        "of": 14,
+        "rate": 0.7143
+      }
+    },
+    "StatefulSet": {
+      "parse": {
+        "n": 14,
+        "of": 14,
+        "rate": 1.0
+      },
+      "kubeconform": {
+        "n": 13,
+        "of": 14,
+        "rate": 0.9286
+      },
+      "spec": {
+        "n": 5,
+        "of": 14,
+        "rate": 0.3571
+      },
+      "bp": {
+        "n": 4,
+        "of": 7,
+        "rate": 0.5714
+      },
+      "all": {
+        "n": 4,
+        "of": 14,
+        "rate": 0.2857
+      },
+      "identical_to_reference": {
+        "n": 0,
+        "of": 14,
+        "rate": 0.0
+      }
+    }
+  },
+  "checks": {
+    "bp:labels": {
+      "n": 7,
+      "of": 12,
+      "rate": 0.5833
+    },
+    "bp:probes_complete": {
+      "n": 21,
+      "of": 21,
+      "rate": 1.0
+    },
+    "bp:resources_complete": {
+      "n": 31,
+      "of": 31,
+      "rate": 1.0
+    },
+    "bp:security_context": {
+      "n": 18,
+      "of": 20,
+      "rate": 0.9
+    },
+    "spec:access_mode": {
+      "n": 6,
+      "of": 14,
+      "rate": 0.4286
+    },
+    "spec:backend_port": {
+      "n": 27,
+      "of": 27,
+      "rate": 1.0
+    },
+    "spec:backend_service": {
+      "n": 27,
+      "of": 27,
+      "rate": 1.0
+    },
+    "spec:command": {
+      "n": 13,
+      "of": 14,
+      "rate": 0.9286
+    },
+    "spec:concurrency_policy": {
+      "n": 3,
+      "of": 4,
+      "rate": 0.75
+    },
+    "spec:cpu_percent": {
+      "n": 25,
+      "of": 26,
+      "rate": 0.9615
+    },
+    "spec:data": {
+      "n": 19,
+      "of": 26,
+      "rate": 0.7308
+    },
+    "spec:env": {
+      "n": 24,
+      "of": 25,
+      "rate": 0.96
+    },
+    "spec:env_from_configmap": {
+      "n": 10,
+      "of": 13,
+      "rate": 0.7692
+    },
+    "spec:from_selector": {
+      "n": 12,
+      "of": 13,
+      "rate": 0.9231
+    },
+    "spec:host": {
+      "n": 27,
+      "of": 27,
+      "rate": 1.0
+    },
+    "spec:image": {
+      "n": 95,
+      "of": 97,
+      "rate": 0.9794
+    },
+    "spec:ingress_class": {
+      "n": 27,
+      "of": 27,
+      "rate": 1.0
+    },
+    "spec:keys": {
+      "n": 11,
+      "of": 14,
+      "rate": 0.7857
+    },
+    "spec:kind": {
+      "n": 252,
+      "of": 257,
+      "rate": 0.9805
+    },
+    "spec:max_replicas": {
+      "n": 25,
+      "of": 26,
+      "rate": 0.9615
+    },
+    "spec:min_replicas": {
+      "n": 20,
+      "of": 26,
+      "rate": 0.7692
+    },
+    "spec:mount_path": {
+      "n": 13,
+      "of": 14,
+      "rate": 0.9286
+    },
+    "spec:name": {
+      "n": 250,
+      "of": 257,
+      "rate": 0.9728
+    },
+    "spec:namespace": {
+      "n": 20,
+      "of": 78,
+      "rate": 0.2564
+    },
+    "spec:path": {
+      "n": 27,
+      "of": 27,
+      "rate": 1.0
+    },
+    "spec:pod_selector": {
+      "n": 12,
+      "of": 13,
+      "rate": 0.9231
+    },
+    "spec:port": {
+      "n": 134,
+      "of": 136,
+      "rate": 0.9853
+    },
+    "spec:probe_path": {
+      "n": 21,
+      "of": 21,
+      "rate": 1.0
+    },
+    "spec:replicas": {
+      "n": 82,
+      "of": 83,
+      "rate": 0.988
+    },
+    "spec:resource_values": {
+      "n": 31,
+      "of": 31,
+      "rate": 1.0
+    },
+    "spec:schedule": {
+      "n": 13,
+      "of": 14,
+      "rate": 0.9286
+    },
+    "spec:selector": {
+      "n": 40,
+      "of": 40,
+      "rate": 1.0
+    },
+    "spec:service_name": {
+      "n": 13,
+      "of": 14,
+      "rate": 0.9286
+    },
+    "spec:storage": {
+      "n": 20,
+      "of": 28,
+      "rate": 0.7143
+    },
+    "spec:storage_class": {
+      "n": 1,
+      "of": 15,
+      "rate": 0.0667
+    },
+    "spec:target": {
+      "n": 25,
+      "of": 26,
+      "rate": 0.9615
+    },
+    "spec:target_port": {
+      "n": 40,
+      "of": 40,
+      "rate": 1.0
+    },
+    "spec:tls_secret": {
+      "n": 7,
+      "of": 7,
+      "rate": 1.0
+    },
+    "spec:type": {
+      "n": 40,
+      "of": 40,
+      "rate": 1.0
+    }
+  },
+  "fenced_replies": {
+    "n": 0,
+    "of": 192,
+    "rate": 0.0
+  },
+  "config": {
+    "run": "ollama-q4km",
+    "model": "ollama:k8s-manifest-qwen2.5-1.5b",
+    "adapter": null,
+    "few_shot": false,
+    "n_examples": 192,
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "generation_wall_seconds": 581.2,
+    "generated_tokens": 30697,
+    "hit_max_tokens": 0
+  }
+}

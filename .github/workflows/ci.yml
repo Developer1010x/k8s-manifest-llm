@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  KUBECONFORM_VERSION: v0.8.0
+  # sha256 of kubeconform-linux-amd64.tar.gz from the release's CHECKSUMS file
+  KUBECONFORM_SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install (MLX is skipped on Linux by its platform marker)
+        run: uv sync --locked
+      - name: Install kubeconform (pinned, checksum-verified)
+        run: |
+          curl -fsSL -o /tmp/kc.tgz \
+            "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz"
+          echo "${KUBECONFORM_SHA256}  /tmp/kc.tgz" | sha256sum -c -
+          tar -xzf /tmp/kc.tgz -C /usr/local/bin kubeconform
+          kubeconform -v
+      - name: Lint
+        run: make lint
+      - name: Validate YAML files parse
+        run: |
+          uv run python - <<'PY'
+          import pathlib, yaml
+          files = [p for p in pathlib.Path(".").rglob("*.y*ml")
+                   if ".venv" not in p.parts and p.suffix in {".yml", ".yaml"}]
+          for p in files:
+              list(yaml.safe_load_all(p.read_text()))
+          print(f"{len(files)} YAML files parse")
+          PY
+      - name: Build dataset
+        run: make data
+      - name: Unit tests (no MLX, no model download)
+        run: make test-fast

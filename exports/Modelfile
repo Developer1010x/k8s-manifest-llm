@@ -1,0 +1,16 @@
+# Ollama model built from the fused (base + LoRA) safetensors written by `make export`.
+# `ollama create k8s-manifest-qwen2.5-1.5b -f Modelfile --quantize q4_K_M`
+FROM ./fused
+
+# ChatML, the format Qwen2.5-Instruct was trained on (same turns the evaluation harness sends).
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+SYSTEM """You are a Kubernetes manifest generator. Reply with only the YAML manifest(s) that implement the request, using stable Kubernetes v1.33 APIs. Do not add explanations or Markdown code fences. Separate multiple resources with a line containing only ---. Never put real credentials in a Secret; use placeholder values."""
+
+PARAMETER temperature 0
+PARAMETER num_predict 1024
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"

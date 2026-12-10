@@ -1,0 +1,164 @@
+# Out-of-template test prompts, written by hand in styles the generator never produces
+# (ticket-speak, bullet lists, terse shorthand, chatty requests). Resource names and images
+# never occur in training; common values (nginx ingress class, port 80) may. Each spec uses the same schema as k8sllm/generator.py.
+- id: ood-01
+  task: Deployment
+  prompt: |-
+    Ticket OPS-4411: stand up `ledgerline` (image harbor.corp.local/fin/ledgerline:4.2.0) - 3 pods, container port 8181. Namespace: finance.
+  spec:
+    - {kind: Deployment, name: ledgerline, namespace: finance, image: "harbor.corp.local/fin/ledgerline:4.2.0", replicas: 3, port: 8181}
+- id: ood-02
+  task: Deployment
+  prompt: |-
+    deploy:
+    - name: thumbnailer
+    - image: imgproxy/imgproxy:v3.24
+    - replicas: 2
+    - port 8090
+    - requests 400m cpu / 640Mi mem, limits 800m cpu / 1280Mi mem
+  spec:
+    - kind: Deployment
+      name: thumbnailer
+      image: "imgproxy/imgproxy:v3.24"
+      replicas: 2
+      port: 8090
+      resources: {cpu_request: 400m, cpu_limit: 800m, memory_request: 640Mi, memory_limit: 1280Mi}
+- id: ood-03
+  task: Deployment
+  prompt: |-
+    hey, can I get a deployment for our "docs-portal" thing? it's just nginxinc/nginx-unprivileged:1.27 on 8080, one replica is plenty. oh and the platform folks insist on non-root + read-only rootfs + no priv escalation + dropping every capability.
+  spec:
+    - {kind: Deployment, name: docs-portal, image: "nginxinc/nginx-unprivileged:1.27", replicas: 1, port: 8080, hardened: true}
+- id: ood-04
+  task: Deployment
+  prompt: |-
+    Need deploy "sensor-ingest", 5x replicas, img = eclipse-mosquitto:2.0, port 1883, env BROKER_MODE=edge + MAX_INFLIGHT=40.
+  spec:
+    - {kind: Deployment, name: sensor-ingest, image: "eclipse-mosquitto:2.0", replicas: 5, port: 1883, env: {BROKER_MODE: edge, MAX_INFLIGHT: "40"}}
+- id: ood-05
+  task: Deployment
+  prompt: |-
+    The "wiki" deployment (requarks/wiki:2.5, 2 replicas, port 3001) must have HTTP liveness + readiness checks against /healthz/ready.
+  spec:
+    - {kind: Deployment, name: wiki, image: "requarks/wiki:2.5", replicas: 2, port: 3001, probes: {path: /healthz/ready}}
+- id: ood-06
+  task: Service
+  prompt: |-
+    svc please - name: grafana-ui, type NodePort, port 3300 -> targetPort 3000, selects grafana pods.
+  spec:
+    - {kind: Service, name: grafana-ui, type: NodePort, port: 3300, target_port: 3000, selector: grafana}
+- id: ood-07
+  task: Service
+  prompt: |-
+    We want the "kafka-proxy" pods reachable from inside the cluster only. Call the Service kafka-proxy-int, port 9092, same target port.
+  spec:
+    - {kind: Service, name: kafka-proxy-int, type: ClusterIP, port: 9092, target_port: 9092, selector: kafka-proxy}
+- id: ood-08
+  task: ConfigMap
+  prompt: |-
+    configmap `feature-toggles` in ns `growth`:
+      ENABLE_BETA_CHECKOUT = "yes"
+      PROMO_BANNER = "winter-sale"
+  spec:
+    - {kind: ConfigMap, name: feature-toggles, namespace: growth, data: {ENABLE_BETA_CHECKOUT: "yes", PROMO_BANNER: winter-sale}}
+- id: ood-09
+  task: Secret
+  prompt: |-
+    Make a Secret for the warehouse DB creds, call it warehouse-db. Keys: PGUSER and PGPASSWORD. Obviously don't put real values in.
+  spec:
+    - {kind: Secret, name: warehouse-db, keys: [PGUSER, PGPASSWORD]}
+- id: ood-10
+  task: Secret
+  prompt: |-
+    stripe-keys secret (ns billing-eu) w/ STRIPE_SECRET_KEY + STRIPE_WEBHOOK_SECRET, dummy values.
+  spec:
+    - {kind: Secret, name: stripe-keys, namespace: billing-eu, keys: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET]}
+- id: ood-11
+  task: Ingress
+  prompt: |-
+    Expose status-page on https://status.northwind.dev (path /) via the nginx ingress class. Backend: service statuspage port 8125. TLS cert is in secret status-cert. Ingress name: status-page.
+  spec:
+    - {kind: Ingress, name: status-page, host: status.northwind.dev, path: /, service: statuspage, service_port: 8125, ingress_class: nginx, tls_secret: status-cert}
+- id: ood-12
+  task: Ingress
+  prompt: |-
+    ingress "grpc-gw": host gw.fabrikam.io, prefix /rpc, -> svc grpc-gateway:50051, class traefik
+  spec:
+    - {kind: Ingress, name: grpc-gw, host: gw.fabrikam.io, path: /rpc, service: grpc-gateway, service_port: 50051, ingress_class: traefik}
+- id: ood-13
+  task: HorizontalPodAutoscaler
+  prompt: |-
+    The checkout-api deployment falls over at peak. Give me an autoscaler called checkout-api-hpa: never fewer than 3 pods, never more than 30, scale on 55% CPU.
+  spec:
+    - {kind: HorizontalPodAutoscaler, name: checkout-api-hpa, target: checkout-api, min_replicas: 3, max_replicas: 30, cpu_percent: 55}
+- id: ood-14
+  task: CronJob
+  prompt: |-
+    Nightly (01:10) job "db-vacuum" running `psql -c 'VACUUM ANALYZE'` from postgres:17-alpine; don't let runs overlap (Forbid).
+  spec:
+    - {kind: CronJob, name: db-vacuum, schedule: "10 1 * * *", image: "postgres:17-alpine", command: "psql -c 'VACUUM ANALYZE'", concurrency_policy: Forbid}
+- id: ood-15
+  task: CronJob
+  prompt: |-
+    cron "cert-check" every 12 minutes, image curlimages/curl:8.9.1, command: curl -fsS https://status.northwind.dev/ping
+  spec:
+    - {kind: CronJob, name: cert-check, schedule: "*/12 * * * *", image: "curlimages/curl:8.9.1", command: "curl -fsS https://status.northwind.dev/ping"}
+- id: ood-16
+  task: StatefulSet
+  prompt: |-
+    StatefulSet zookeeper: 3 members, zookeeper:3.9, client port 2181, headless svc zk-hs, 4Gi each on /datalog.
+  spec:
+    - {kind: StatefulSet, name: zookeeper, image: "zookeeper:3.9", replicas: 3, port: 2181, service_name: zk-hs, storage: 4Gi, mount_path: /datalog}
+- id: ood-17
+  task: StatefulSet
+  prompt: |-
+    I'd like a single-replica stateful "vault-lite" (hashicorp/vault:1.17, port 8200) with serviceName vault-internal, 3Gi of storage from the `encrypted-ssd` class mounted at /vault/file.
+  spec:
+    - {kind: StatefulSet, name: vault-lite, image: "hashicorp/vault:1.17", replicas: 1, port: 8200, service_name: vault-internal, storage: 3Gi, storage_class: encrypted-ssd, mount_path: /vault/file}
+- id: ood-18
+  task: PersistentVolumeClaim
+  prompt: |-
+    pvc: shared-uploads, 25Gi, RWX (ReadWriteMany), storage class nfs-client
+  spec:
+    - {kind: PersistentVolumeClaim, name: shared-uploads, storage: 25Gi, access_mode: ReadWriteMany, storage_class: nfs-client}
+- id: ood-19
+  task: PersistentVolumeClaim
+  prompt: |-
+    Claim 750Mi of single-node read-write storage for scratch space - name it scratch-pad, namespace batch.
+  spec:
+    - {kind: PersistentVolumeClaim, name: scratch-pad, namespace: batch, storage: 750Mi, access_mode: ReadWriteOnce}
+- id: ood-20
+  task: NetworkPolicy
+  prompt: |-
+    Lock down the "ledger-db" pods: the only thing allowed in is traffic from "ledger-api" pods on 5433. Policy name ledger-db-allow-api.
+  spec:
+    - {kind: NetworkPolicy, name: ledger-db-allow-api, app: ledger-db, from_app: ledger-api, port: 5433}
+- id: ood-21
+  task: Deployment+Service
+  prompt: |-
+    Ship "echo-board": deployment (hashicorp/http-echo:1.0, 2 replicas, listens 5678) + a LoadBalancer service of the same name on port 80.
+  spec:
+    - {kind: Deployment, name: echo-board, image: "hashicorp/http-echo:1.0", replicas: 2, port: 5678}
+    - {kind: Service, name: echo-board, type: LoadBalancer, port: 80, target_port: 5678, selector: echo-board}
+- id: ood-22
+  task: Deployment+Service+Ingress
+  prompt: |-
+    Full stack for "kanban": Deployment (wekanteam/wekan:v7.61, 1 replica, port 8088), ClusterIP Service kanban on 8088, Ingress kanban for host kanban.tailspin.co path / with class nginx.
+  spec:
+    - {kind: Deployment, name: kanban, image: "wekanteam/wekan:v7.61", replicas: 1, port: 8088}
+    - {kind: Service, name: kanban, type: ClusterIP, port: 8088, target_port: 8088, selector: kanban}
+    - {kind: Ingress, name: kanban, host: kanban.tailspin.co, path: /, service: kanban, service_port: 8088, ingress_class: nginx}
+- id: ood-23
+  task: Deployment+HPA
+  prompt: |-
+    "render-farm" deployment from ghcr.io/tailspin/render:0.9.2 (port 7070, 2 replicas) plus an HPA of the same name: 2..16 replicas @ 90% cpu.
+  spec:
+    - {kind: Deployment, name: render-farm, image: "ghcr.io/tailspin/render:0.9.2", replicas: 2, port: 7070}
+    - {kind: HorizontalPodAutoscaler, name: render-farm, target: render-farm, min_replicas: 2, max_replicas: 16, cpu_percent: 90}
+- id: ood-24
+  task: ConfigMap+Deployment
+  prompt: |-
+    ConfigMap "mailer-settings" (SMTP_HOST=smtp.relay.internal, SMTP_PORT=2525) and a Deployment "mailer" (boky/postfix:4.3, 1 replica, port 2525) that imports the whole ConfigMap via envFrom.
+  spec:
+    - {kind: ConfigMap, name: mailer-settings, data: {SMTP_HOST: smtp.relay.internal, SMTP_PORT: "2525"}}
+    - {kind: Deployment, name: mailer, image: "boky/postfix:4.3", replicas: 1, port: 2525, env_from_configmap: mailer-settings}
