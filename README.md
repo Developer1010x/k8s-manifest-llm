@@ -19,6 +19,11 @@ The gain is large, and so is the catch: the fine-tune **made some requests worse
 live in qa" got the right namespace from the base model 23 times out of 31, and from the tuned
 model 0 times out of 31. [Failure analysis](#failure-analysis) explains why.
 
+**Download the model** from Hugging Face:
+[full model](https://huggingface.co/Developer1010x/k8s-manifest-llm-1.5b) (2.9 GB) or
+[LoRA adapter only](https://huggingface.co/Developer1010x/k8s-manifest-llm-1.5b-lora) (35 MB). Check every
+manifest it writes before you apply it.
+
 New to fine-tuning? [EXPLAINED.md](EXPLAINED.md) teaches the ideas behind each step.
 
 ## Why
@@ -285,7 +290,8 @@ individual replies.
 
 - **Code, generated data and hand-written prompts**: [MIT](LICENSE).
 - **Base model**: [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct),
-  Apache 2.0. Weights and adapters are not stored in this repository.
+  Apache 2.0. The fine-tuned weights are on Hugging Face under the same licence, not in this
+  repository.
 - **JSON schemas** in `schemas/`: from
   [yannh/kubernetes-json-schema](https://github.com/yannh/kubernetes-json-schema), Apache 2.0,
   copyright Gareth Rushgrove and Yann Hamon.
